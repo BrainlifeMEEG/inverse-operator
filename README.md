@@ -42,7 +42,7 @@ Combines a precomputed forward solution and a noise covariance with the channel 
 | Output | Datatype | Description |
 |---|---|---|
 | `out_dir` | `neuro/meeg/mne/forward-inverse` | Inverse operator (`inv.fif`), read back with `read_inverse_operator` before the App reports success. |
-| `out_report` | `report/html` | HTML report (`report.html`); it currently holds only the report title. Not registered on brainlife.io. |
+| `out_report` | `report/html` | HTML report (`report.html`): run parameters, inverse-operator and forward-solution summaries, and the noise covariance (matrix and singular values). Not registered on brainlife.io. |
 
 <details>
 <summary><b>Parameters</b> (3)</summary>

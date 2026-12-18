@@ -161,6 +161,26 @@ except Exception as e:
 
 # == SAVE REPORT ==
 report = mne.Report(title='Inverse Operator Report')
+# Each section is a by-product: a failure is a warning and the others still go in.
+_sections = [
+    ('Parameters', lambda: report.add_html(
+        '<table class="table table-sm">'
+        f'<tr><th>loose</th><td>{loose}</td></tr><tr><th>depth</th><td>{depth}</td></tr>'
+        f'<tr><th>rank</th><td>{rank}</td></tr>'
+        f'<tr><th>sources</th><td>{inverse_operator["nsource"]}</td></tr>'
+        f'<tr><th>channels</th><td>{len(inverse_operator["info"]["ch_names"])}</td></tr></table>',
+        title='Parameters')),
+    ('Inverse operator', lambda: report.add_inverse_operator(
+        inverse_operator, title='Inverse operator', plot=False)),
+    ('Forward solution', lambda: report.add_forward(fwd, title='Forward solution')),
+    ('Noise covariance', lambda: report.add_covariance(noise_cov, info=info,
+                                                      title='Noise covariance')),
+]
+for _name, _add in _sections:
+    try:
+        _add()
+    except Exception as e:
+        add_info_to_product(product_items, f"Could not add '{_name}' to the report: {e}", "warning")
 # A failed report must not cost us product.json: the real output is
 # already on disk by this point, and an unguarded failure here would
 # exit with a bare traceback and no diagnostics at all.
